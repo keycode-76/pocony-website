@@ -1,0 +1,117 @@
+{
+  "writer": "PSA",
+  "can_withdraw": false,
+  "rows": [
+    "Your cultivation permit has been officially issued.",
+    {
+      "bullet": "The balcony is now synchronized with the weather in assigned region"
+    },
+    {
+      "bullet": "Starter equipment has been dispatched. Please check your mailbox"
+    },
+    {
+      "bullet": "You may claim basic seeds through the mail every day"
+    },
+    "Once your plants mature, you can submit samples to PSA for analysis.",
+    "Samples that pass inspection will be converted into Conys and credited directly to your account.",
+    "\nHow everything works",
+    [
+      "uiConys",
+      "uiPoints",
+      "uiMailbox",
+      "uiSetting",
+      null
+    ],
+    {
+      "bullet": "Conys are earned by submitting samples for appraisal."
+    },
+    {
+      "bullet": "Points are available only through purchase."
+    },
+    "\nMailbox\nYou can exchange seeds with other players by mail.",
+    [
+      "png_inbox",
+      "png_friends",
+      "png_writeLetter",
+      "png_appraisal",
+      null
+    ],
+    {
+      "bullet": "Inbox. Tap a package to claim its contents."
+    },
+    {
+      "bullet": "Friends. Read letters are kept here and deleted after a set period."
+    },
+    {
+      "bullet": "Write. You can send one letter per day."
+    },
+    {
+      "bullet": "Appraisal. Submit plants for appraisal and check for a reply the next day."
+    },
+    "\nSettings: Control",
+    {
+      "bullet": "Show or hide the weather display."
+    },
+    {
+      "bullet": "Show or hide the Save button."
+    },
+    {
+      "bullet": "Show or hide tips."
+    },
+    "Credit",
+    {
+      "bullet": "Website. Find detailed guides and translation updates here."
+    },
+    {
+      "bullet": "Community. Exchange plants with other players."
+    },
+    {
+      "bullet": "Contact. Email support if you have any questions."
+    },
+    "\nTools",
+    [
+      "uiWeed",
+      "uiHarvest",
+      "uiWater",
+      "uiSpade",
+      null
+    ],
+    {
+      "bullet": "Garden shears. Weeds slow plant growth slightly. Use the shears to remove them."
+    },
+    {
+      "bullet": "Harvest. The upper right corner of the info panel shows Growing or Mature. Harvest mature plants to collect extra crops."
+    },
+    {
+      "bullet": "Water. Humidity measures moisture in the air. If it is low, watering once adds 10 points of humidity."
+    },
+    {
+      "bullet": "Shape. Return placed objects other than plants to your collection."
+    },
+    [
+      "iconNote",
+      "uiBookPlants",
+      "uiView",
+      null,
+      null
+    ],
+    {
+      "bullet": "Note. Find your skills and records here."
+    },
+    {
+      "bullet": "Plant Collection. Browse the plants you have collected. Tap an icon below the title to see what it means."
+    },
+    {
+      "bullet": "View. Reposition the balcony widget. To add it to your home screen, press and hold the Pocony app icon and choose the rightmost widget option."
+    },
+    "\nPocony requires the following to work. Thank you for your cooperation.",
+    {
+      "bullet": "Location is used only to synchronize your balcony with local weather."
+    },
+    {
+      "bullet": "Your email address is used only to identify your account when you sign in and to link it to your saved game."
+    },
+    "For more information, please visit the Pocony website.",
+    "Please make good use of your balcony.\nWe look forward to hearing from you!"
+  ]
+}

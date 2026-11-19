@@ -1,0 +1,33 @@
+{
+  "writer": "PSA",
+  "can_withdraw": false,
+  "rows": [
+    [
+      "uiVehicle",
+      "uiGo",
+      null,
+      null,
+      null
+    ],
+    "Start at your address. If you don't have one, start in your home city.",
+    {
+      "bullet": "Each step costs 2 to 4 energy and takes you to a random store in the district."
+    },
+    {
+      "bullet": "Exploration stops when you run out of energy."
+    },
+    [
+      "uiShoppingIn",
+      null,
+      null,
+      null,
+      null
+    ],
+    {
+      "bullet": "Enter a store before you shop."
+    },
+    {
+      "bullet": "Overloading your vehicle uses more energy and wears it out faster."
+    }
+  ]
+}

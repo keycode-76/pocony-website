@@ -1,0 +1,27 @@
+{
+  "writer": "PSA",
+  "can_withdraw": false,
+  "rows": [
+    [
+      "uiLedger",
+      null,
+      null,
+      null,
+      null
+    ],
+    "Sales for the previous day are totaled at 00:00.",
+    {
+      "bullet": "Edit your store in Ledger, then choose Renovation to confirm. Changes made during opening hours take effect after closing."
+    },
+    "Rent",
+    {
+      "bullet": "Rent is due every Monday. Miss a payment and you lose your deposit, but you have one week to catch up."
+    },
+    {
+      "bullet": "Pay both weeks by the next due date to keep your lease. If it ends, you lose any furnishings and stock left in the store."
+    },
+    {
+      "bullet": "Prepay up to four weeks or turn on Auto pay. Auto pay works as long as you have enough funds."
+    }
+  ]
+}

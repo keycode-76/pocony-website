@@ -1,0 +1,26 @@
+{
+  "writer": "PSA",
+  "can_withdraw": false,
+  "rows": [
+    "Two cities have just opened, each with two districts to explore. Both have their own weather, which can differ from conditions at home.",
+    "Explore at your own pace. If you have enough capital, you can open a shop in either city.",
+    [
+      "cityNature",
+      null,
+      null,
+      null,
+      null
+    ],
+    "Kochab",
+    "Kochab carries the quiet dignity of the former pole star. The city lives in harmony with dense forests and age old ecosystems, preserving a delicate natural balance.",
+    [
+      "cityOcean",
+      null,
+      null,
+      null,
+      null
+    ],
+    "Urodelus",
+    "Like a faint star on the handle of the Little Dipper, Urodelus glimmers where the deep sea meets the tides. Life moves slowly here, among marine creatures and mysteries beneath the surface."
+  ]
+}

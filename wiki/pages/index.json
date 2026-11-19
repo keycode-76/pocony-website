@@ -1,0 +1,22 @@
+[
+  {
+    "id": "welcome",
+    "title": "Welcome to Pocony"
+  },
+  {
+    "id": "explore",
+    "title": "Exploration"
+  },
+  {
+    "id": "cities",
+    "title": "City Guide"
+  },
+  {
+    "id": "store",
+    "title": "Store Checklist"
+  },
+  {
+    "id": "open",
+    "title": "Store Opening"
+  }
+]

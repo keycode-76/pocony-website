@@ -1,0 +1,52 @@
+{
+  "writer": "PSA",
+  "can_withdraw": false,
+  "rows": [
+    [
+      "uiChecklist",
+      null,
+      null,
+      null,
+      null
+    ],
+    "Congratulations! You have a store license.\nComplete the Checklist before opening your store.",
+    {
+      "bullet": "Choose a store address before you decorate."
+    },
+    {
+      "bullet": "Pay an upfront fee and a deposit to rent a store. Rent is due every Monday."
+    },
+    {
+      "bullet": "You can end a lease once per day. You lose any furnishings and stock left in the store."
+    },
+    "Merchandise",
+    [
+      "uiStore",
+      null,
+      null,
+      null,
+      null
+    ],
+    {
+      "bullet": "Your store type determines what you can sell. Each type requires a license."
+    },
+    {
+      "bullet": "List at least one product. Pick an item, set its name, price, and quantity, then confirm to place it."
+    },
+    {
+      "bullet": "Decorate inside and out. Customers can tap products only inside the store."
+    },
+    "Opening hours",
+    [
+      "uiTime",
+      null,
+      null,
+      null,
+      null
+    ],
+    {
+      "bullet": "Choose your opening hours in UTC. All stores close from 00:00 to 01:00 UTC."
+    },
+    "Open your store after setup. It appears on the map immediately."
+  ]
+}
