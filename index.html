@@ -105,14 +105,11 @@ header .brand img.ttl{height:30px;width:auto}
 .sheet{background:var(--paper);border:1.5px solid var(--ink);padding:20px 22px 20px;min-height:600px;display:flex;flex-direction:column}
 [hidden]{display:none!important}
 a.card{text-decoration:none;color:var(--ink)}
-.entry{display:flex;gap:12px;margin-top:12px;background:var(--white);border:1px solid var(--ink);padding:10px;min-height:116px}
-.entry .im{width:96px;height:96px;flex:none;border:1px solid var(--ink);background:var(--gray) center/cover no-repeat;image-rendering:pixelated}
-.entry h3{margin:0 0 4px;font-size:20px}.entry p{margin:0;color:var(--accent);font-size:14px;line-height:1.5}
 .sheet.short{min-height:0}
 .toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--white);color:var(--ink);padding:14px 22px;box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:20;text-align:center}
 .top{display:flex;align-items:center;gap:12px}
 .sq{width:40px;height:40px;font:bold 22px var(--mono);background:none;border:1.5px solid var(--ink);cursor:pointer}
-.sq.icon-button,#wback,#fback,.btn.x{border:0;background:transparent}
+.sq.icon-button,#fback,.btn.x{border:0;background:transparent}
 .sq.icon-button{padding:0}
 .btn.x{padding:0}
 .sq:disabled{opacity:.3;cursor:default}
@@ -186,12 +183,6 @@ footer a{color:var(--accent);margin:0 8px}
     </div>
     <div id="wiki-page-content" aria-live="polite"></div>
     <nav id="wiki-page-links" aria-label="Wiki page navigation"></nav>
-  </section>
-
-  <!-- Wiki entries -->
-  <section id="wlist" class="sheet short" aria-label="Wiki list" hidden>
-    <div class="top"><button class="sq" id="wback" aria-label="Back"></button><h2 class="fat" id="wtitle" style="margin:0"></h2></div>
-    <div id="wrows"></div>
   </section>
 
   <!-- Language -->
@@ -303,21 +294,19 @@ const ICONS={
 };
 function icon(name,extra=''){return `<svg class="icon ${extra}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]||''}</svg>`}
 document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon)});
-['wback','fback','wiki-page-back'].forEach(id=>$(id).innerHTML=icon('arrow-left'));
+['fback','wiki-page-back'].forEach(id=>$(id).innerHTML=icon('arrow-left'));
 document.querySelectorAll('.btn.x').forEach(el=>el.innerHTML=icon('x'));
 $('fdel').innerHTML=icon('trash-2');
 // ---- Tabs
 const wikiPagePath='wiki/pages/';
 function route(){
   let h=decodeURIComponent(location.hash.slice(1));
-  if(h==='wiki/note'||h==='wiki/update')h='wiki';
   if(h.startsWith('wiki/note/'))h=wikiPagePath+h.slice('wiki/note/'.length);
-  const id=h==='wiki'?'wiki':h.startsWith(wikiPagePath)?'wiki-page':h.startsWith('wiki/')?'wlist':h==='language'?'lang':h.startsWith('language/')?'lfolder':'home';
+  const id=h.startsWith(wikiPagePath)?'wiki-page':(h==='wiki'||h.startsWith('wiki/'))?'wiki':h==='language'?'lang':h.startsWith('language/')?'lfolder':'home';
   $('home').hidden=id!=='home';$('views').hidden=id==='home';
-  ['wiki','wiki-page','wlist','lang','lfolder'].forEach(view=>$(view).hidden=id!==view);
+  ['wiki','wiki-page','lang','lfolder'].forEach(view=>$(view).hidden=id!==view);
   $('b-wiki').classList.toggle('on',h.startsWith('wiki'));$('b-lang').classList.toggle('on',h.startsWith('language'));
   if(id==='wiki-page')openWikiPage(h.slice(wikiPagePath.length));
-  if(id==='wlist')renderList(h.slice(5));
   if(id==='lfolder')openFolder(h.slice(9));
   if(id==='lang'&&ready)loadFolders();
   scrollTo(0,0);
@@ -325,30 +314,8 @@ function route(){
 addEventListener('hashchange',route);
 [['wiki','wiki'],['lang','language']].forEach(([id,h])=>$('b-'+id).addEventListener('click',e=>{if(location.hash=='#'+h){e.preventDefault();location.hash='#home'}}));
 
-// ---- Wiki data (wiki.json): each new "type" becomes a button, pressing it lists its items
-let DATA=[];
-function buildTypes(){
-  document.querySelectorAll('.wt').forEach(e=>e.remove());
-  [...new Set(DATA.map(i=>i.type))].forEach(t=>{
-    const a=document.createElement('a');a.className='card wt';a.href='#wiki/'+encodeURIComponent(t);
-    a.innerHTML='<span class="fl">'+icon('folder')+'</span><b></b>';
-    a.querySelector('b').textContent=t;$('wgrid').insertBefore(a,$('addwiki'));
-  });
-}
-function renderList(t){
-  $('wtitle').textContent=t;$('wrows').innerHTML='';
-  DATA.filter(i=>i.type==t).forEach(i=>{
-    const e=document.createElement('div');e.className='entry';
-    e.innerHTML='<div class="im"></div><div><h3></h3><p></p></div>';
-    e.querySelector('.im').style.backgroundImage='url("'+encodeURI(i.image||'')+'")';
-    e.querySelector('h3').textContent=i.title||'';e.querySelector('p').textContent=i.text||'';
-    $('wrows').appendChild(e);
-  });
-}
-$('wback').onclick=()=>{location.hash='#wiki'};
 route();
 loadWikiPageCards(icon('folder'));
-fetch('./wiki.json').then(r=>r.json()).then(d=>{DATA=d.items||[];buildTypes();if(!$('wlist').hidden)route()}).catch(()=>{});
 
 // ---- Language / Wiki placeholders
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2000)}
