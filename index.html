@@ -6,44 +6,33 @@
 <title>Pocony: Your Pocket Balcony</title>
 <link rel="icon" href="./logo.png" type="image/png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600&amp;family=VT323&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600&amp;display=swap" rel="stylesheet">
 <style>
-:root{--paper:#ecdcc5;--white:#FDF5E6;--ink:#000;--sub:#d8861e;--ter:#c96400;--accent:#c96400;--gray:#d5cbb3;
---mono:Consolas,"Courier New",monospace;--fat:"VT323",Consolas,monospace}
+:root{--paper:#ecdcc5;--white:#FDF5E6;--ink:#000;--sub:#d8861e;--ter:#c96400;--accent:#c96400;--gray:#d5cbb3;--grid-base:#f4eed7;--heading:#753900;--button-fill:#ffa64d;
+--mono:Consolas,"Courier New",monospace}
 @media(prefers-color-scheme:dark){:root{--bg:#2b2318}}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{display:flex;flex-direction:column;background-color:#f4eed7;background-image:linear-gradient(rgba(0,0,0,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(0,0,0,.08) 2px,transparent 2px);background-size:24px 24px;min-height:100vh;color:var(--ink);font:16px/1.5 var(--mono);letter-spacing:.1px;overflow-x:hidden}
+body{display:flex;flex-direction:column;background-color:var(--grid-base);background-image:linear-gradient(rgba(0,0,0,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(0,0,0,.08) 2px,transparent 2px);background-size:24px 24px;min-height:100vh;color:var(--ink);font:16px/1.5 var(--mono);letter-spacing:.1px;overflow-x:hidden}
 img{max-width:100%}
-.fat{font-family:var(--fat);font-weight:bold;color:var(--white);-webkit-text-stroke:0;
-text-shadow:-2px 0 var(--sub),2px 0 var(--sub),0 -2px var(--sub),0 2px var(--sub),-1px -1px var(--sub),1px 1px var(--sub),-1px 1px var(--sub),1px -1px var(--sub);margin:0}
-h1,h2,h3,h4,h5,h6,.fat{font-weight:400}
-h1,h2,h3,h4,h5,h6{color:var(--ink)}
-header,footer{
-  background:rgba(255,255,255,.28);
-  -webkit-backdrop-filter:blur(8px) saturate(115%);
-  backdrop-filter:blur(8px) saturate(115%);
-}
-header{position:sticky;top:0;z-index:5;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.35)}
+h1,h2,h3,h4,h5,h6{color:var(--heading);font-family:Sora,sans-serif;font-weight:600}
+header{position:sticky;top:0;z-index:5;padding:10px 16px;border-bottom:1px solid}
 header>div{max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
 .brand{grid-column:2;justify-self:center;display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
 .nav{grid-column:3;justify-self:end;display:flex;gap:8px}
 header .btn{min-height:40px;padding:4px 14px}
-.btn.on{background:var(--ink);color:#fff}
 header .brand img{width:36px;height:36px;image-rendering:pixelated}
-header .fat{font-size:30px}
 /* square outline buttons (BottomBtn) */
 .btn{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1.5px solid var(--ink);padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px}
 header .btn,.hero-actions .btn{border-color:transparent;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .icon{width:20px;height:20px;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .card .icon{width:24px;height:24px}
 .btn:active{transform:translateY(2px)}
-.btn.solid{background:var(--ink);color:#fff;font-weight:bold}
+.btn.solid,.btn.on{background:var(--button-fill);color:var(--ink)}
+.btn.solid{font-weight:bold}
 .btn[disabled]{border:1px dashed rgba(0,0,0,.4);color:rgba(0,0,0,.4);cursor:not-allowed;transform:none}
 .btn:focus-visible,.tab:focus-visible,.card:focus-visible,.dlg input:focus-visible{outline:2px solid #fff;box-shadow:0 0 0 4px #574f40}
-/* 黑底按鈕：停用或按下時文字都保持可見 */
 .btn.solid[disabled]{background:var(--gray);color:rgba(0,0,0,.45);border:1px dashed rgba(0,0,0,.4)}
-.btn.solid:active,.btn.on:active{background:var(--ink);color:#fff}
 /* login */
 .acct{position:relative;display:inline-flex}
 #b-login{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;line-height:30px}
@@ -58,6 +47,7 @@ header .btn,.hero-actions .btn{border-color:transparent;box-shadow:0 2px 6px rgb
 .points-pack b{margin-left:auto;text-align:right;white-space:nowrap}
 .points-pack:hover{background:var(--accent);color:var(--white)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:grid;place-items:center;padding:15px}
+#lmodal{background:rgba(0,0,0,.24)}
 .dlg{background:var(--paper);border:1.5px solid var(--ink);padding:24px 22px;width:100%;max-width:380px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
 .dlg h2{margin:0 0 16px}
 .dlg h2:not(.page-title){font-size:34px}
@@ -86,7 +76,6 @@ header .btn,.hero-actions .btn{border-color:transparent;box-shadow:0 2px 6px rgb
 #fdel{margin-left:auto}
 /* 檔名不要粗體 */
 .frow .fn{font-weight:400!important}
-#ptitle{font-family:var(--mono);font-weight:400;color:var(--ink);text-shadow:none;font-size:18px}
 .dlg.wide{max-width:min(94vw,960px)}
 .dlg .stabs{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 8px}
 .dlg .stabs .btn{width:auto;margin:0;min-height:34px;padding:2px 10px;font-size:15px}
@@ -95,26 +84,23 @@ header .btn,.hero-actions .btn{border-color:transparent;box-shadow:0 2px 6px rgb
 .tbl td{border:1px solid rgba(0,0,0,.25);padding:3px 8px;white-space:pre-wrap;max-width:360px;vertical-align:top}
 /* hero */
 .hero{
-  --cover-shade-direction:to right;
   flex:1;
-  padding:36px max(20px,calc((100% - 1060px)/2));
+  padding:36px max(20px,calc((100% - 1200px)/2));
   display:grid;
   gap:28px;
   align-items:center;
-  grid-template-columns:minmax(0,1fr) 280px;
-  background:linear-gradient(var(--cover-shade-direction),rgba(0,0,0,.24),transparent 74%),
-    url("./cover1920.png") center/cover no-repeat;
+  grid-template-columns:minmax(0,1fr) clamp(240px,30vw,360px);
 }
-.page-title{margin:6px 0 14px;color:#fff;font:600 2.625em/1 Sora,sans-serif;text-shadow:.017rem .124rem .625rem #1d2736}
+.page-title{margin:6px 0 14px;font-size:2.625em;line-height:1}
 .hero h1 img{display:block;width:auto;height:140px;max-width:100%;margin-bottom:14px;object-fit:contain;object-position:left center;image-rendering:pixelated}
-.hero p{margin:0 0 20px;color:#fff;font-size:17px;letter-spacing:-.2px;text-shadow:0 1px 2px #000,0 2px 6px rgba(0,0,0,.8)}
+.hero p{margin:0 0 20px;color:var(--ink);font-size:17px;letter-spacing:-.2px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
 .hero-actions .btn{min-height:56px;padding:12px 16px;justify-content:flex-start;gap:10px;font-weight:bold}
-.hero-actions .apple{background:#191919;color:#fff}
+.hero-actions .apple{background:var(--button-fill)}
 .hero-actions .google-play{background:var(--white)}
 .hero-actions .discord{background:#4854d5;color:#fff}
 .hero-actions svg{width:24px;height:24px;flex:none;fill:currentColor}
-.phone{width:clamp(140px,17vw,200px);aspect-ratio:1/2;border:9px solid #222;border-radius:40px;background:#111;box-shadow:0 25px 50px -12px rgba(0,0,0,.5);justify-self:center;overflow:hidden}
+.phone{width:clamp(230px,24vw,310px);aspect-ratio:1/2;border:9px solid #222;border-radius:40px;background:#111;box-shadow:0 25px 50px -12px rgba(0,0,0,.5);justify-self:center;overflow:hidden}
 .phone video{display:block;width:100%;height:100%;object-fit:cover}
 /* tabs */
 .tabs{max-width:560px;margin:0 auto;padding:0 15px;display:flex;gap:2px}
@@ -122,6 +108,12 @@ header .btn,.hero-actions .btn{border-color:transparent;box-shadow:0 2px 6px rgb
 .tab[aria-selected=true]{background:var(--paper);color:var(--ink);transform:none;height:54px;align-self:flex-end}
 .panel{flex:1;width:100%;max-width:560px;margin:24px auto 48px;padding:0 15px}
 .sheet{background:var(--paper);border:1.5px solid var(--ink);padding:20px 22px 20px;min-height:600px;display:flex;flex-direction:column}
+header,.panel>.sheet,#lform{
+  background:rgba(255,255,255,.28);
+  border-color:rgba(255,255,255,.35);
+  -webkit-backdrop-filter:blur(8px) saturate(115%);
+  backdrop-filter:blur(8px) saturate(115%);
+}
 [hidden]{display:none!important}
 a.card{text-decoration:none;color:var(--ink)}
 .sheet.short{min-height:0}
@@ -133,12 +125,11 @@ a.card{text-decoration:none;color:var(--ink)}
 .btn.x{padding:0}
 .sq:disabled{opacity:.3;cursor:default}
 /* board tab */
-.sheet h2.fat{font-size:40px}
+.sheet .top h2{font-size:40px}
 .lead{color:var(--ink);margin:4px 0 16px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
 .card{font:inherit;text-align:left;background:var(--white);border:1px solid var(--ink);padding:12px;cursor:pointer;display:flex;gap:10px;align-items:center;min-height:64px}
-.card.solid,#ports #fadd,#ports a[href="#language/English"]{background:var(--ink);color:#fff}
-#ports #fmerge{background:var(--sub);color:var(--ink)}
+.card.solid,#ports #fadd,#ports a[href="#language/English"],#ports #fmerge{background:var(--button-fill);color:var(--ink)}
 .card .fl{font-size:28px}
 .card b{font-weight:400}
 .card small{display:block;color:var(--sub)}
@@ -151,27 +142,35 @@ a.card{text-decoration:none;color:var(--ink)}
 .done p{margin:0 0 10px}
 .sail{animation:sway 1.2s ease-in-out infinite;display:inline-block}
 @keyframes sway{50%{transform:translateY(-4px) rotate(-4deg)}}
-footer{padding:22px 16px;text-align:center;font-size:14px;border-top:1px solid rgba(255,255,255,.35)}
-footer a{color:#753900;margin:0 8px}
+footer{
+  padding:clamp(138px,17vw,230px) 16px clamp(58px,7vw,100px);
+  text-align:center;
+  font-size:14px;
+  border-top:1px solid rgba(255,255,255,.35);
+  background:linear-gradient(to top,var(--grid-base) 24%,transparent 90%),
+    url("./cover1920.png") center/cover no-repeat;
+}
+footer a{color:var(--heading);margin:0 8px}
 @media(max-width:640px){
   header>div{grid-template-columns:1fr}
   header .brand,header .nav{grid-column:1;justify-self:center}
   .nav{justify-content:center;flex-wrap:wrap}
 }
 @media(max-width:760px){
-  .hero{--cover-shade-direction:to bottom;grid-template-columns:minmax(0,1fr)}
+  .hero{grid-template-columns:minmax(0,1fr)}
   .page-title{font-size:2.5em}
   .hero-actions{flex-direction:column}
-  .phone{width:190px}
+  .phone{width:min(260px,100%)}
 }
 @keyframes hover-bounce{50%{transform:translateY(-3px)}}
 @media(hover:hover){
   .btn:hover:not(:disabled){border-color:#fff}
+  .panel :is(.card,.sq,.tab,.fn):hover:not(:disabled,:focus-visible){outline:1.5px solid #fff;outline-offset:-1.5px}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   .hero h1 img:hover,
-  header .btn:hover:not(:active,:disabled),
-  .hero-actions .btn:hover:not(:active,:disabled){animation:hover-bounce .28s ease-in-out}
+  :is(header,.hero-actions,.panel) .btn:hover:not(:active,:disabled),
+  .panel :is(.card,.sq,.tab,.fn):hover:not(:active,:disabled){animation:hover-bounce .28s ease-in-out}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .wiki-page-rows{padding:12px 0;color:var(--accent);line-height:1.6}
@@ -194,7 +193,7 @@ footer a{color:#753900;margin:0 8px}
       <img src="./title.png" alt="Pocony">
       Your Pocket Balcony
     </h1>
-    <p><span class="p">With <strong>Pentu Wonderhunter</strong> we’re developing an interactive knowledge book for kids.<br> Imagine a science adventure with the <br>cozy feel of a storybook and the <br>point-and-click charm of a game.</span></p>
+    <p>Build a little balcony on your phone. Plants grow with the real weather outside.</p>
     <div class="hero-actions">
       <button type="button" class="btn apple" data-store="App Store">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35-4.88-5.03-4.16-12.69 1.38-12.97 1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.57-2.33 4.5-3.74 4.25z"/></svg>
@@ -233,7 +232,7 @@ footer a{color:#753900;margin:0 8px}
   <section id="wiki-page" class="sheet short" aria-labelledby="wiki-page-title" hidden>
     <div class="top">
       <a class="sq icon-button" id="wiki-page-back" href="#wiki" aria-label="Back to Wiki"></a>
-      <h2 class="fat" id="wiki-page-title" style="margin:0">Wiki</h2>
+      <h2 id="wiki-page-title" style="margin:0">Wiki</h2>
     </div>
     <div id="wiki-page-content" aria-live="polite"></div>
     <nav id="wiki-page-links" aria-label="Wiki page navigation"></nav>
@@ -248,7 +247,7 @@ footer a{color:#753900;margin:0 8px}
 
   <!-- Language folder -->
   <section id="lfolder" class="sheet short" aria-label="Folder" hidden>
-    <div class="top"><button class="sq" id="fback" aria-label="Back"></button><h2 class="fat" id="ftitle" style="margin:0;font-size:32px;min-width:0;overflow-wrap:anywhere"></h2><button class="sq icon-button" id="fdel" hidden aria-label="Delete folder" title="Delete folder" style="margin-left:auto"></button></div>
+    <div class="top"><button class="sq" id="fback" aria-label="Back"></button><h2 id="ftitle" style="margin:0;font-size:32px;min-width:0;overflow-wrap:anywhere"></h2><button class="sq icon-button" id="fdel" hidden aria-label="Delete folder" title="Delete folder" style="margin-left:auto"></button></div>
     <div class="ftool" id="ftool"><button class="btn solid" id="fup" type="button"><span data-icon="upload"></span>Upload</button><span class="sorts"><button class="btn on" type="button" data-sort="date">Date</button><button class="btn" type="button" data-sort="likes">Likes</button></span></div>
     <div id="lrows"></div>
   </section>
@@ -269,7 +268,7 @@ footer a{color:#753900;margin:0 8px}
 <div class="modal" id="shop-modal" hidden>
   <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="shop-title">
     <button class="btn x" type="button" data-close="shop-modal" aria-label="Close"></button>
-    <h2 class="fat" id="shop-title">SHOP</h2>
+    <h2 id="shop-title">SHOP</h2>
     <p>You've found the points shop! The prices here are the same as elsewhere, but you can get a few more points.</p>
     <p class="err" id="shop-error" role="alert"></p>
    <button class="btn points-pack" type="button" data-points-pack="basic">
@@ -285,7 +284,7 @@ footer a{color:#753900;margin:0 8px}
 <div class="modal" id="nmodal" hidden>
   <form class="dlg" id="nform" aria-label="New folder">
     <button class="btn x" type="button" data-close="nmodal" aria-label="Close"></button>
-    <h2 class="fat">New folder</h2>
+    <h2>New folder</h2>
     <input id="nname" type="text" maxlength="40" placeholder="Name" autocomplete="off" required>
     <p class="err" id="nerr" role="alert"></p>
     <button class="btn solid" type="submit" id="nok">Create</button>
@@ -295,7 +294,7 @@ footer a{color:#753900;margin:0 8px}
 <div class="modal" id="umodal" hidden>
   <div class="dlg" role="dialog" aria-label="Upload">
     <button class="btn x" type="button" data-close="umodal" aria-label="Close"></button>
-    <h2 class="fat">Upload</h2>
+    <h2>Upload</h2>
     <div class="drop" id="udrop" tabindex="0"><span data-icon="upload"></span><span id="uname"></span></div>
     <input id="ufile" type="file" accept=".xlsx" hidden>
     <p class="err" id="uerr" role="alert" style="margin-top:10px"></p>
@@ -306,7 +305,7 @@ footer a{color:#753900;margin:0 8px}
 <div class="modal" id="mmodal" hidden>
   <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mtitle">
     <button class="btn x" type="button" data-close="mmodal" aria-label="Close">×</button>
-    <h2 class="fat" id="mtitle" style="font-size:30px">Merge Versions</h2>
+    <h2 id="mtitle" style="font-size:30px">Merge Versions</h2>
     <p>Choose your translated Excel file to merge with the latest Original File.</p>
     <div class="drop" id="mdrop" role="button" tabindex="0" aria-label="Choose Excel file"><span data-icon="upload"></span><span id="mname">Drag an .xlsx here or click to choose</span></div>
     <input id="mfile" type="file" accept=".xlsx" hidden>
@@ -319,7 +318,7 @@ footer a{color:#753900;margin:0 8px}
 <div class="modal" id="pmodal" hidden>
   <div class="dlg wide" role="dialog" aria-label="Preview">
     <button class="btn x" type="button" data-close="pmodal" aria-label="Close"></button>
-    <h2 class="fat" id="ptitle" style="font-size:24px;overflow-wrap:anywhere"></h2>
+    <h2 id="ptitle" style="font-size:24px;overflow-wrap:anywhere"></h2>
     <div class="stabs" id="ptabs"></div>
     <div class="tbl" id="pbody"></div>
   </div>
