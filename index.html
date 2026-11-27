@@ -195,10 +195,10 @@ footer a{color:var(--heading);margin:0 8px}
     </h1>
     <p>Build a little balcony on your phone. Plants grow with the real weather outside.</p>
     <div class="hero-actions">
-      <button type="button" class="btn apple" data-store="App Store">
+      <a class="btn apple" href="https://apps.apple.com/us/app/pocony/id6822629676" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35-4.88-5.03-4.16-12.69 1.38-12.97 1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.57-2.33 4.5-3.74 4.25z"/></svg>
         App Store
-      </button>
+      </a>
       <a class="btn google-play" href="https://play.google.com/store/apps/details?id=com.pocony.app" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path fill="#32bbf1" d="M3.8 2.9c-.5.4-.8 1-.8 1.7v14.8c0 .7.3 1.3.8 1.7l9.1-9.1z"/>
@@ -374,7 +374,6 @@ loadWikiPageCards(icon('folder'));
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2000)}
 
 $('addwiki').onclick=()=>toast('Coming soon');
-document.querySelectorAll('[data-store]').forEach(b=>b.onclick=()=>alert(b.dataset.store+': coming soon'));
 
 // ---- Login (Supabase, same cloud as the app; sign-in only)
 const SUPABASE_URL='https://rbrtoiuyugftphkyphdi.supabase.co',SUPABASE_KEY='sb_publishable__6LhUovLcfWv23jJUuePuw_xfAX7EZV';
